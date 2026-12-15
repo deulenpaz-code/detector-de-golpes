@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de Golpes — Antes de pagar, cola aqui</title>
+<meta name="description" content="Cole o link, a mensagem, a chave Pix ou a captura suspeita e descubra o risco de golpe antes de pagar.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300aaff'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>✓</text></svg>">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="logo">✓</span> Detector de Golpes</div>
+  <div id="topo-usuario"></div>
+</header>
+
+<main>
+  <!-- ======================= página de venda ======================= -->
+  <section id="visao-venda">
+    <div class="hero">
+      <h1>Te mandaram link de prêmio?<br><span>Antes de pagar, cola aqui.</span></h1>
+      <p>Cole o link, a mensagem, o telefone, a chave Pix ou a captura de tela suspeita e receba a nota de risco de 0 a 100, com os sinais explicados em linguagem simples.</p>
+      <button class="btn grande" data-acao="abrir-cadastro">Testar grátis agora</button>
+      <p class="mini">Sem cartão para começar. Análise feita no servidor, com sua conta e seu saldo.</p>
+    </div>
+
+    <h2 class="titulo">Planos</h2>
+    <div class="planos">
+      <article class="plano">
+        <h3>Free</h3>
+        <p class="preco">R$ 0</p>
+        <ul>
+          <li><strong>10</strong> links ou mensagens</li>
+          <li><strong>5</strong> contatos (telefone, Pix, perfil)</li>
+          <li><strong>5</strong> capturas de tela</li>
+          <li>Nota de risco e sinais explicados</li>
+          <li>Histórico e denúncias na sua conta</li>
+        </ul>
+        <button class="btn secundario" data-acao="abrir-cadastro">Começar grátis</button>
+      </article>
+      <article class="plano destaque">
+        <p class="selo">MAIS PROTEÇÃO</p>
+        <h3>VIP</h3>
+        <p class="preco">R$ 14,90 <small>/ 30 dias</small></p>
+        <ul>
+          <li><strong>100</strong> links ou mensagens</li>
+          <li><strong>100</strong> contatos (telefone, Pix, perfil)</li>
+          <li><strong>100</strong> capturas de tela</li>
+          <li>Indicadores de saldo sempre visíveis</li>
+          <li>Pagamento Pix ou cartão via InfinitePay</li>
+          <li>Ativação automática após confirmar o pagamento</li>
+        </ul>
+        <button class="btn" data-acao="abrir-cadastro">Quero o VIP</button>
+        <p class="mini">Menos de R$ 0,50 por dia. Sem renovação automática: acabou o saldo ou os 30 dias, você ativa de novo se quiser.</p>
+      </article>
+    </div>
+
+    <h2 class="titulo">Como funciona</h2>
+    <ol class="passos">
+      <li><strong>Cole o suspeito</strong> — link, mensagem, telefone, chave Pix ou captura.</li>
+      <li><strong>Veja a nota</strong> — de 0 a 100, com cada sinal explicado.</li>
+      <li><strong>Decida sem cair</strong> — recomendação direta do que fazer antes de pagar.</li>
+    </ol>
+    <p class="aviso">O Detector é uma ferramenta de prevenção: a nota é uma estimativa de risco, não prova de crime. Nunca pedimos sua senha, código de verificação ou dados do cartão.</p>
+  </section>
+
+  <!-- ======================= login / cadastro ======================= -->
+  <section id="visao-auth" hidden>
+    <div class="cartao auth">
+      <h2 id="auth-titulo">Criar conta grátis</h2>
+      <form id="form-auth">
+        <label id="campo-nome">Seu nome
+          <input name="name" autocomplete="name" maxlength="80">
+        </label>
+        <label>E-mail
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Senha
+          <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+        </label>
+        <p class="erro" id="auth-erro" hidden></p>
+        <button class="btn grande" type="submit" id="auth-botao">Criar conta e testar</button>
+      </form>
+      <p class="mini centro">
+        <span id="auth-alternar-texto">Já tem conta?</span>
+        <button class="link" id="auth-alternar" type="button">Entrar</button>
+      </p>
+      <p class="mini centro"><button class="link" data-acao="voltar-venda" type="button">← Voltar</button></p>
+    </div>
+  </section>
+
+  <!-- ======================= aplicativo ======================= -->
+  <section id="visao-app" hidden>
+    <div class="cartao saldo">
+      <div class="saldo-topo">
+        <h2>Seu plano e saldo</h2>
+        <span class="chip" id="chip-plano">Free</span>
+      </div>
+      <p class="mini" id="vip-validade" hidden></p>
+      <div id="indicadores"></div>
+      <div id="alerta-saldo"></div>
+      <button class="btn" id="botao-vip" type="button">Ativar o VIP — R$ 14,90</button>
+      <p class="mini">Pagamento Pix ou cartão pela InfinitePay. O VIP ativa automaticamente depois que o pagamento é confirmado.</p>
+    </div>
+
+    <div class="cartao">
+      <h2>Verificar se é golpe</h2>
+      <form id="form-analise">
+        <label>Tipo de verificação
+          <select name="kind" id="campo-tipo">
+            <option value="auto">Detectar automaticamente</option>
+            <option value="link">Link ou mensagem (usa saldo de links)</option>
+            <option value="contact">Telefone, WhatsApp, chave Pix ou perfil (usa saldo de contatos)</option>
+            <option value="screenshot">Captura de tela (usa saldo de capturas)</option>
+          </select>
+        </label>
+        <label>Cole aqui o link, a mensagem ou o contato suspeito
+          <textarea name="text" rows="4" maxlength="5000" placeholder="Ex.: Você ganhou um prêmio! Pague a taxa no Pix para liberar: premio-pix-liberado.xyz"></textarea>
+        </label>
+        <label>Captura de tela (opcional)
+          <input type="file" id="campo-captura" accept="image/*">
+        </label>
+        <p class="mini">A captura fica no seu aparelho: guardamos só o nome do arquivo no histórico. Descreva ou cole o texto da conversa no campo acima para a análise ficar completa.</p>
+        <p class="erro" id="analise-erro" hidden></p>
+        <button class="btn grande" type="submit">Analisar agora</button>
+      </form>
+      <div id="resultado"></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Histórico</h2>
+      <div id="historico"><p class="mini">Suas verificações aparecem aqui.</p></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Minhas denúncias</h2>
+      <p class="mini">Identificador denunciado por você sobe a nota de risco quando aparece de novo nas suas análises.</p>
+      <form id="form-denuncia" class="linha">
+        <input name="identifier" placeholder="Link, telefone ou chave Pix" required maxlength="200">
+        <button class="btn secundario" type="submit">Denunciar</button>
+      </form>
+      <div id="denuncias"></div>
+    </div>
+  </section>
+
+  <!-- ======================= retorno do pagamento ======================= -->
+  <section id="visao-retorno" hidden>
+    <div class="cartao centro">
+      <h2 id="retorno-titulo">Confirmando seu pagamento…</h2>
+      <p id="retorno-texto">Estamos conferindo direto na InfinitePay. Isso leva poucos segundos.</p>
+      <button class="btn grande" id="retorno-botao" type="button" hidden>Abrir o Detector</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Detector de Golpes — prevenção antes do prejuízo. Em caso de golpe já pago, fale com seu banco pelos canais oficiais, conteste o Pix e faça boletim de ocorrência.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+:root{
+  --fundo:#07112b; --cartao:#ffffff; --texto:#12203f; --suave:#5a6b8c;
+  --azul:#00aaff; --vermelho:#e62337; --amarelo:#ffcd00; --verde:#00b386;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;color:#fff;max-width:980px;margin:0 auto}
+.marca{font-weight:800;font-size:1.05rem}
+.logo{display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--azul);color:#fff;align-items:center;justify-content:center;margin-right:6px}
+#topo-usuario{font-size:.9rem;color:#cfe2ff;display:flex;gap:10px;align-items:center}
+main{max-width:980px;margin:0 auto;padding:8px 16px 40px}
+.hero{color:#fff;text-align:center;padding:34px 8px 10px}
+.hero h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.12;margin:0 0 14px}
+.hero h1 span{color:var(--amarelo)}
+.hero p{color:#cfe2ff;max-width:640px;margin:0 auto 20px;font-size:1.05rem}
+.titulo{color:#fff;text-align:center;margin:38px 0 16px}
+.planos{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.planos{grid-template-columns:1fr 1fr}}
+.plano{background:var(--cartao);border-radius:18px;padding:24px;position:relative}
+.plano.destaque{outline:3px solid var(--amarelo)}
+.selo{position:absolute;top:-13px;left:20px;background:var(--amarelo);color:#07112b;font-weight:800;font-size:.72rem;padding:5px 12px;border-radius:99px;margin:0}
+.plano h3{margin:4px 0 0;font-size:1.3rem}
+.preco{font-size:2.2rem;font-weight:800;margin:6px 0}
+.preco small{font-size:.95rem;color:var(--suave);font-weight:600}
+.plano ul{padding-left:20px;line-height:1.75}
+.passos{color:#e7efff;max-width:620px;margin:0 auto;line-height:1.9;font-size:1.02rem}
+.aviso{color:#9fb4d8;text-align:center;max-width:640px;margin:26px auto 0;font-size:.9rem}
+.cartao{background:var(--cartao);border-radius:18px;padding:22px;margin:16px auto;max-width:720px}
+.cartao h2{margin-top:0}
+.auth{max-width:440px;margin-top:36px}
+label{display:block;font-weight:600;margin:14px 0}
+input,textarea,select{width:100%;margin-top:6px;padding:13px;border:2px solid #d6deee;border-radius:12px;font:inherit;background:#fff;color:var(--texto)}
+textarea{resize:vertical}
+.btn{display:inline-block;background:var(--vermelho);color:#fff;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:800;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.grande{width:100%;font-size:1.05rem;padding:16px}
+.hero .btn.grande{width:auto;min-width:min(340px,90%)}
+.btn.secundario{background:#eef3ff;color:var(--texto)}
+.link{background:none;border:0;color:var(--azul);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.mini{font-size:.86rem;color:var(--suave)}
+.hero .mini{color:#9fb4d8}
+.centro{text-align:center}
+.erro{background:#ffe9ec;color:#a30f24;border-radius:10px;padding:10px 12px;font-weight:600}
+.saldo-topo{display:flex;justify-content:space-between;align-items:center}
+.chip{background:#eef3ff;border-radius:99px;padding:6px 14px;font-weight:800}
+.chip.vip{background:var(--amarelo)}
+.indicador{margin:14px 0}
+.indicador .linha-topo{display:flex;justify-content:space-between;font-weight:700}
+.barra{height:14px;background:#e3eaf7;border-radius:99px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--verde);border-radius:99px;transition:width .3s}
+.barra i.baixo{background:var(--amarelo)}
+.barra i.zero{background:var(--vermelho)}
+.alerta{background:#ffe9ec;border:2px solid var(--vermelho);border-radius:14px;padding:14px;margin:14px 0;font-weight:700}
+.linha{display:flex;gap:10px}
+.linha input{margin-top:0}
+.resultado{margin-top:20px;border-top:2px dashed #d6deee;padding-top:18px}
+.nota{display:flex;align-items:center;gap:16px}
+.circulo{width:104px;height:104px;flex:0 0 104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.circulo b{font-size:1.7rem;line-height:1}
+.circulo small{font-size:.72rem}
+.circulo.alto{background:var(--vermelho)} .circulo.medio{background:#f59e0b} .circulo.baixo{background:var(--verde)}
+.sinais{padding-left:20px;line-height:1.65}
+.item{border:1px solid #e3eaf7;border-radius:12px;padding:12px 14px;margin:10px 0}
+.item .meta{font-size:.82rem;color:var(--suave)}
+.item button{float:right}
+footer{color:#9fb4d8;text-align:center;padding:0 18px 34px;max-width:720px;margin:0 auto;font-size:.88rem}
