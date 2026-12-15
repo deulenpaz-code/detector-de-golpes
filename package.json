@@ -1,0 +1,1 @@
+{"description":"Detector de Golpes — versão pública com conta, saldo no servidor e checkout InfinitePay","engines":{"node":">=18"},"main":"server.js","name":"detector-de-golpes","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}
